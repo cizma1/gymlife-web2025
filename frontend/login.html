@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <link rel="shortcut icon" href="./img/favico.svg" type="" />
+
+    <title>LogIn</title>
+
+    <!-- Custom styles for this template -->
+    <link href="./css/login.css" rel="stylesheet" />
+
+  </head>
+  <body>
+    <div class="container" id="container">
+      <div class="form-container sign-up">
+        <form>
+          <h1>Create Account</h1>
+          <input type="text" placeholder="Name" id="regName" />
+          <input type="email" placeholder="Email" id="regEmail" />
+          <input type="password" placeholder="Password" id="regPassword" />
+          <button id="signUpButton">Sign Up</button>
+        </form>
+      </div>
+      <div class="form-container sign-in">
+        <form>
+          <h1>Log In</h1>
+          <input type="email" placeholder="Email" id="logEmail" />
+          <input type="password" placeholder="Password" id="logPassword" />
+          <a href="#">Forgot Your Password?</a>
+          <a href="./index.html">Back Home</a>
+          <button id="LogInButton">Log In</button>
+        </form>
+      </div>
+      <div class="toggle-container">
+        <div class="toggle">
+          <div class="toggle-panel toggle-left">
+            <h1>Welcome Back!</h1>
+            <p>Enter your personal details to use all of site features</p>
+            <button class="hidden" id="login">Log In</button>
+          </div>
+          <div class="toggle-panel toggle-right">
+            <h1>Hello, Friend!</h1>
+            <p>
+              Register with your personal details to use all of site features
+            </p>
+            <button class="hidden" id="register">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/login.js"></script>
+
+  </body>
+</html>

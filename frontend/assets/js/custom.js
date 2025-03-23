@@ -16,6 +16,8 @@ $(document).ready(function() {
   app.route({view: 'view_8', load: 'bmi_calculator.html' });
   app.route({view: 'view_9', load: 'our_blog.html' });
   app.route({view: 'view_10', load: 'logreg.html' });
+  app.route({view: 'view_11', load: 'our_gallery.html' });
+  app.route({view: 'view_12', load: 'error404.html' });
   // run app
   app.run();
 

@@ -571,7 +571,7 @@ ol {
 	opacity: 0;
 }
 
-.hs-slider .hs-item .hi-text h1 strong {
+.hs-slider .hs-item .hi-text h2 strong {
 	color: #f36100;
 }
 
@@ -1135,6 +1135,11 @@ ol {
 	padding-top: 50px;
 }
 
+.footer-section ac {
+	background: #000000;
+	padding-top: 0%;
+}
+
 .fs-about {
 	margin-bottom: 30px;
 }
@@ -1246,9 +1251,28 @@ ol {
 	padding-top: 230px;
 }
 
+.breadcrumb-section span{
+	font-size: 18px;
+	color: white;
+	text-transform: uppercase;
+	font-weight: 700;
+	letter-spacing: 6px;
+	margin-bottom: 18px;
+	position: relative;
+}
+
 .breadcrumb-text h2 {
 	font-size: 60px;
-	color: #ffffff;
+	color: white;
+	font-weight: 600;
+	text-transform: uppercase;
+	margin-bottom: 15px;
+	position: relative;
+}
+
+.breadcrumb-text h2 strong {
+	font-size: 60px;
+	color: orangered;
 	font-weight: 600;
 	text-transform: uppercase;
 	margin-bottom: 15px;
@@ -1391,30 +1415,30 @@ ol {
 	right: 30px;
 }
 
-.ts_slider .ts_item .ti_pic {
+.ts_item .ti_pic {
 	margin-bottom: 32px;
 }
 
-.ts_slider .ts_item .ti_pic img {
+.ts_item .ti_pic img {
 	height: 200px;
 	width: 200px;
 	border-radius: 50%;
 }
 
-.ts_slider .ts_item .ti_text p {
+.ts_item .ti_text p {
 	color: #fefefe;
 	letter-spacing: 1px;
 	margin-bottom: 20px;
 }
 
-.ts_slider .ts_item .ti_text h5 {
+.ts_item .ti_text h5 {
 	color: #ffffff;
 	font-weight: 600;
 	text-transform: uppercase;
 	margin-bottom: 8px;
 }
 
-.ts_slider .ts_item .ti_text .tt-rating i {
+.ts_item .ti_text .tt-rating i {
 	font-size: 12px;
 	color: #d49d09;
 }

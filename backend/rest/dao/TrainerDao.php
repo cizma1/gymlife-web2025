@@ -12,4 +12,26 @@ class TrainerDao extends BaseDao {
         $stmt->execute();
         return $stmt->fetch();
     }
+
+    public function getBySpecialization($specialization) {
+        $stmt = $this->connection->prepare("SELECT * FROM trainers WHERE specialization = :specialization");
+        $stmt->bindParam(':specialization', $specialization);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getByExperienceYears($experience_years) {
+        $stmt = $this->connection->prepare("SELECT * FROM trainers WHERE experience_years = :experience_years");
+        $stmt->bindParam(':experience_years', $experience_years);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getByAvailability($availability) {
+        $stmt = $this->connection->prepare("SELECT * FROM trainers WHERE availability = :availability");
+        $stmt->bindParam(':availability', $availability);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
 }

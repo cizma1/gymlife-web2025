@@ -12,5 +12,19 @@ class ClassDao extends BaseDao {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+
+    public function getByClassName($class_name) {
+        $stmt = $this->connection->prepare("SELECT * FROM classes where class_name = :class_name");
+        $stmt->bindParam(' :class_name', $class_name);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getBySchedule($schedule) {
+        $stmt = $this->connection->prepare("SELECT * FROM classes where schedule = :schedule");
+        $stmt->bindParam(' :schedule', $schedule);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }
 ?>

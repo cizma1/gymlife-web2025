@@ -12,4 +12,25 @@ class MembershipDao extends BaseDao {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+
+    public function getByMembershipType($membership_type) {
+        $stmt = $this->connection->prepare("SELECT * FROM memberships WHERE membership_type = :membership_type");
+        $stmt->bindParam(' :membership_type', $membership_type);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getByStatus($status) {
+        $stmt = $this->connection->prepare("SELECT * FROM memberships WHERE status = :status");
+        $stmt->bindParam(' :status', $status);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getByPrice($price) {
+        $stmt = $this->connection->prepare("SELECT * FROM memberships WHERE price = :price");
+        $stmt->bindParam(' :price', $price);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }

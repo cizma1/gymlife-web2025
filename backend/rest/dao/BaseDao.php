@@ -3,7 +3,7 @@ require_once 'config.php';
 
 class BaseDao {
     protected $table;
-    protected $connction;
+    protected $connection;
 
     public function __construct($table) {
         $this->table = $table;

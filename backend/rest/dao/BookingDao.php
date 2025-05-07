@@ -19,5 +19,12 @@ class BookingDao extends BaseDao {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+
+    public function getByStatus($status) {
+        $stmt = $this->connection->prepare("SELECT * FROM bookings WHERE status = :status");
+        $stmt->bindParam(' :status', $status);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }
 ?>

@@ -1,11 +1,10 @@
 <?php
-require_once __DIR__ . '/BaseService.php';
+require_once 'BaseService.php';
 require_once __DIR__ . '/../dao/TrainerDao.php';
 
 class TrainerService extends BaseService {
     public function __construct() {
-        $dao = new TrainerDao();
-        parent::__construct($dao);
+        parent::__construct(new TrainerDao());
     }
 
     public function getByUserId($user_id) {

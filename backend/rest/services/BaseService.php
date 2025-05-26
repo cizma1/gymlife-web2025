@@ -16,7 +16,7 @@ class BaseService {
     }
 
     public function create($data) {
-        return $this->dao->create($data);
+        return $this->dao->insert($data);
     }
 
     public function update($id, $data, $id_column = 'id') {

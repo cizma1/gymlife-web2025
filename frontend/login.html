@@ -14,7 +14,7 @@
   <body>
     <div class="container" id="container">
       <div class="form-container sign-up">
-        <form>
+        <form id="register-form">
           <h1>Create Account</h1>
           <input type="text" placeholder="Name" id="regName" />
           <input type="email" placeholder="Email" id="regEmail" />
@@ -23,7 +23,7 @@
         </form>
       </div>
       <div class="form-container sign-in">
-        <form>
+        <form id="login-form">
           <h1>Log In</h1>
           <input type="email" placeholder="Email" id="logEmail" />
           <input type="password" placeholder="Password" id="logPassword" />
@@ -50,7 +50,20 @@
       </div>
     </div>
 
+    <!-- Add jQuery and toastr CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
     <script src="./js/login.js"></script>
+
+    <script src="utils/constants.js"></script>
+
+    <script src="services/user-service.js"></script>
+
+    <script type="text/javascript">
+      UserService.init();
+    </script>
 
   </body>
 </html>

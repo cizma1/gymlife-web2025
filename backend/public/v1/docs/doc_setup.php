@@ -2,22 +2,26 @@
 
 /**
  * @OA\Info(
- *     title="API",
+ *     title="GymLife",
+ *     description="API documentation for the GymLife application",
  *     version="1.0.0",
- *     description="Web programming API",
  *     @OA\Contact(
  *         email="web2001programming@gmail.com",
  *         name="Web Programming"
  *     )
  * )
+ */
+
+/**
  * @OA\Server(
- *     url=LOCALSERVER,
- *     description="Local API server"
+ *      url="http://localhost/AdiCizmic/gymlife-web2025/backend",
+ *      description="API server"
  * )
- * @OA\Server(
- *     url=PRODSERVER,
- *     description="Production API server"
- * )
+*/
+
+
+
+/**
  * @OA\SecurityScheme(
  *     securityScheme="ApiKey",
  *     type="apiKey",
@@ -25,4 +29,3 @@
  *     name="Authentication"
  * )
  */
-class SwaggerSetup {}

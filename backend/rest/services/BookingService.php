@@ -3,11 +3,8 @@ require_once 'BaseService.php';
 require_once __DIR__ . '/../dao/BookingDao.php';
 
 class BookingService extends BaseService {
-    private $dao;
-
     public function __construct() {
-        $this->dao = new BookingDao();
-        parent::__construct($this->dao);
+        parent::__construct(new BookingDao());
     }
 
     public function getByUserId($user_id) {

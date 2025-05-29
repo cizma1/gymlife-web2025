@@ -1,5 +1,5 @@
 <?php
-require_once 'BaseDao.php';
+require_once __DIR__ . '/BaseDao.php';
 
 class TrainerDao extends BaseDao {
     public function __construct() {
@@ -8,7 +8,7 @@ class TrainerDao extends BaseDao {
 
     public function getByUserId($user_id){
         $stmt = $this->connection->prepare("SELECT * FROM trainers WHERE user_id = :user_id");
-        $stmt->bindParam(' :user_id', $user_id);
+        $stmt->bindParam(':user_id', $user_id);
         $stmt->execute();
         return $stmt->fetch();
     }

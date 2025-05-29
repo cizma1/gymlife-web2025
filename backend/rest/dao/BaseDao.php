@@ -17,8 +17,8 @@ class BaseDao {
     }
 
     public function getById($id) {
-        $stmt = $this->connection->prepare("SELECT * FROM " . $this->table);
-        $stmt->bindParam(' :id', $id);
+        $stmt = $this->connection->prepare("SELECT * FROM " . $this->table . " WHERE id = :id");
+        $stmt->bindParam(':id', $id);
         $stmt->execute();
         return $stmt->fetch();
     }

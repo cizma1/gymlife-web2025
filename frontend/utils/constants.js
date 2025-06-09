@@ -1,6 +1,9 @@
 if(typeof window.Constants === 'undefined') {
   window.Constants = {
-      PROJECT_BASE_URL: "http://localhost/AdiCizmic/gymlife-web2025/backend/",
+      PROJECT_BASE_URL:
+         location.hostname === "localhost" || location.hostname === "127.0.0.1"
+            ? "http://localhost/AdiCizmic/gymlife-web2025/backend/"
+            : "https://monkfish-app-lrctj.ondigitalocean.app/",
 
       ROLES: {
          ADMIN: "admin",

@@ -96,5 +96,35 @@ Flight::group('/auth', function() {
            Flight::halt(500, $response['error']);
        }
    });
+
+   /**
+    * @OA\Get(
+    *     path="/auth/verify",
+    *     tags={"auth"},
+    *     summary="Verify JWT token and return user data",
+    *     security={{"bearerAuth": {}}},
+    *     @OA\Response(
+    *         response=200,
+    *         description="Token is valid and user data is returned"
+    *     ),
+    *     @OA\Response(
+    *         response=401,
+    *         description="Invalid or expired token"
+    *     )
+    * )
+    */
+   Flight::route('GET /verify', function() {
+       $user = Flight::get('user');
+       if (!$user) {
+           Flight::halt(401, "Invalid token");
+       }
+       
+       Flight::json([
+           'message' => 'Token is valid',
+           'data' => [
+               'user' => $user
+           ]
+       ]);
+   });
 });
 ?>

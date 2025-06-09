@@ -17,8 +17,14 @@ class AuthMiddleware {
    }
    public function authorizeRole($requiredRole) {
        $user = Flight::get('user');
-       if (!isset($user->role) || $user->role !== $requiredRole) {
-           Flight::halt(403, 'Access denied: insufficient privileges');
+       if (is_array($requiredRole)) {
+           if (!in_array($user->role, $requiredRole)) {
+               Flight::halt(403, 'Access denied: insufficient privileges');
+           }
+       } else {
+           if (!isset($user->role) || $user->role !== $requiredRole) {
+               Flight::halt(403, 'Access denied: insufficient privileges');
+           }
        }
    }
    public function authorizeRoles($roles) {

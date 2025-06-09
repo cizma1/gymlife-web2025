@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../utils/Roles.php';
 Flight::register('userService', 'UserService');
 
 /**
@@ -15,8 +16,13 @@ Flight::register('userService', 'UserService');
  */
 
 Flight::route('GET /users', function() {
-    Flight::auth_middleware()->authorizeRole(Roles::USER);
-    Flight::json(Flight::userService()->getAll());
+    try {
+        Flight::auth_middleware()->authorizeRole([Roles::ADMIN, Roles::USER]);
+        $users = Flight::userService()->getAll();
+        Flight::json(['data' => $users]);
+    } catch (Exception $e) {
+        Flight::json(['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()], 500);
+    }
 });
 
 /**
@@ -65,7 +71,7 @@ Flight::route('GET /users/email/@email', function($email) {
  */
 
 Flight::route('GET /users/id/@id', function($id) {
-    Flight::auth_middleware()->authorizeRole(Roles::USER);
+    Flight::auth_middleware()->authorizeRole([Roles::ADMIN, Roles::USER]);
     Flight::json(Flight::userService()->getById($id));
 });
 
@@ -93,7 +99,7 @@ Flight::route('GET /users/id/@id', function($id) {
 
 Flight::route('POST /users/register', function(){
     $data = Flight::request()->data->getData();
-    Flight::json(Flight::userService()->create($data));
+    Flight::json(Flight::userService()->createUser($data));
 });
 
 /**

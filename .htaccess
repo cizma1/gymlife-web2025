@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Route /backend/* to backend/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^backend/(.*)$ backend/index.php [QSA,L]
+
+# Route /api/* to backend/index.php (optional, for /api usage)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ backend/index.php [QSA,L]
+
+# Route all other requests to frontend (SPA), but NOT /backend/* or /api/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/backend/
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule ^(.*)$ frontend/$1 [QSA,L]
+
+# Pass Authorization header to PHP
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1

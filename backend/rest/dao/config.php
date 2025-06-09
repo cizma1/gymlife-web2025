@@ -2,28 +2,33 @@
 
 class Config {
     public static function DB_NAME() {
-        return 'gymsystem';
+        return Config::get_env("DB_NAME", "gymsys");
     }
 
     public static function DB_PORT() {
-        return 3306;
+        return Config::get_env("DB_PORT", 3306);
     }
 
     public static function DB_USER() {
-        return 'root';
+        return Config::get_env("DB_USER", 'root');
     }
 
     public static function DB_PASSWORD() {
-        return '06062001Adi';
+        return Config::get_env("DB_PASSWORD", 'root');
     }
 
     public static function DB_HOST() {
-        return 'localhost';
+        return Config::get_env("DB_HOST", '127.0.0.1');
     }
 
     public static function JWT_SECRET(){
-        return 'All_Inn_Gym:2025';
+        return Config::get_env("JWT_SECRET", 'All_Inn_Gym:2025');
     }
+
+    public static function get_env($name, $default){
+       return isset($_ENV[$name]) && trim($_ENV[$name]) != "" ? $_ENV[$name] : $default;
+   }
+
 }
 
 class Database {

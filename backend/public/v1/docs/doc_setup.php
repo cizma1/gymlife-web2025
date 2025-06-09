@@ -19,6 +19,13 @@
  * )
 */
 
+/** 
+ * @OA\Server(
+ *     url="https://monkfish-app-lrctj.ondigitalocean.app/index.php",
+ *     description="Production API server"
+ * )
+ */
+
 
 
 /**

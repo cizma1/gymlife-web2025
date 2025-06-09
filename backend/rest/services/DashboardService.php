@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../utils/Roles.php';
+
 class DashboardService {
     private $db;
 

@@ -33,17 +33,19 @@ class AuthService extends BaseService {
            return ['success' => false, 'error' => 'Email already registered.'];
        }
 
+       // Ensure default role
+       if (empty($entity['role'])) {
+           $entity['role'] = 'member';
+       }
 
+       // Hash password
        $entity['password'] = password_hash($entity['password'], PASSWORD_BCRYPT);
 
+       // Insert user
+       parent::create($entity);
+       $user = $this->auth_dao->get_user_by_email($entity['email']);
 
-       $entity = parent::create($entity);
-
-
-       //unset($entity['password']);
-
-
-       return ['success' => true, 'data' => $entity];             
+       return ['success' => true, 'data' => $user];             
    }
 
 
@@ -80,7 +82,14 @@ class AuthService extends BaseService {
        );
 
 
-       return ['success' => true, 'data' => array_merge($user, ['token' => $token])];             
+       // Return user and token as separate fields
+       return [
+           'success' => true,
+           'data' => [
+               'user' => $user,
+               'token' => $token
+           ]
+       ];             
    }
 }
 ?>

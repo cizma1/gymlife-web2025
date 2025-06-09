@@ -16,9 +16,11 @@
       <div class="form-container sign-up">
         <form id="register-form">
           <h1>Create Account</h1>
-          <input type="text" placeholder="Name" id="regName" />
+          <input type="text" placeholder="First Name" id="regFirstName" />
+          <input type="text" placeholder="Last Name" id="regLastName" />
           <input type="email" placeholder="Email" id="regEmail" />
           <input type="password" placeholder="Password" id="regPassword" />
+          <input type="text" placeholder="Phone Number (optional)" id="regPhone" />
           <button id="signUpButton">Sign Up</button>
         </form>
       </div>
@@ -55,14 +57,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-    <script src="./js/login.js"></script>
-
     <script src="utils/constants.js"></script>
-
-    <script src="services/user-service.js"></script>
+    <script src="services/auth-service.js"></script>
+    <script src="js/login.js"></script>
 
     <script type="text/javascript">
-      UserService.init();
+      // AuthService.init() is now called in login.js
     </script>
 
   </body>

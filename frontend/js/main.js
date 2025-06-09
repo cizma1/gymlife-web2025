@@ -171,4 +171,65 @@
         });
     });
 
+    // Auth button logic
+    $(document).ready(function() {
+        // Add loading indicator for auth state
+        const loadingIndicator = document.createElement('div');
+        loadingIndicator.className = 'loading-indicator';
+        loadingIndicator.innerHTML = '<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>';
+        document.body.appendChild(loadingIndicator);
+
+        if (window.AuthService) {
+            AuthService.subscribe((state) => {
+                console.log("Auth state changed:", state);
+                console.log("user_token in localStorage:", localStorage.getItem('user_token'));
+                const logoutBtn = document.getElementById("logout-btn");
+                const loginBtn = document.getElementById("login-btn");
+                // Remove any existing dashboard link
+                $(".nav-menu ul .admin-dashboard-link").remove();
+                $(".mobile-menu ul .admin-dashboard-link").remove();
+                if (state.isLoading) {
+                    loadingIndicator.style.display = 'flex';
+                } else {
+                    loadingIndicator.style.display = 'none';
+                    if (state.isAuthenticated) {
+                        if (logoutBtn) logoutBtn.style.display = "inline-block";
+                        if (loginBtn) loginBtn.style.display = "none";
+                        // If admin, add dashboard link
+                        if (state.user && state.user.role === 'admin') {
+                            // Desktop navbar
+                            $(".nav-menu ul").append('<li class="admin-dashboard-link"><a href="/AdiCizmic/gymlife-web2025/frontend/tpl/admin_dashboard.html">Dashboard</a></li>');
+                            // Mobile menu
+                            $(".mobile-menu ul").append('<li class="admin-dashboard-link"><a href="/AdiCizmic/gymlife-web2025/frontend/tpl/admin_dashboard.html">Dashboard</a></li>');
+                        }
+                    } else {
+                        if (logoutBtn) logoutBtn.style.display = "none";
+                        if (loginBtn) loginBtn.style.display = "inline-block";
+                    }
+                }
+            });
+        }
+        // Logout button handler
+        const logoutBtn = document.getElementById("logout-btn");
+        if (logoutBtn) {
+            logoutBtn.addEventListener("click", function() {
+                if (window.AuthService) {
+                    AuthService.logout();
+                }
+                window.location.href = "login.html";
+            });
+        }
+        // Login button handler
+        const loginBtn = document.getElementById("login-btn");
+        if (loginBtn) {
+            loginBtn.addEventListener("click", function() {
+                window.location.href = "login.html";
+            });
+        }
+        // Always check auth state on page load
+        if (window.AuthService) {
+            AuthService.init();
+        }
+    });
+
 })(jQuery);

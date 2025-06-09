@@ -23,8 +23,7 @@
     <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
     <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
     <link rel="stylesheet" href="css/style.css" type="text/css">
-    <link rel="stylesheet" href="css/custom.css" type="text/css">
-    <link rel="stylesheet" href="css/logreg.css" type="text/css">
+    
 
     <style>
         main#spapp > section { display: none; } 
@@ -118,7 +117,8 @@
                 </div>
                 <div class="col-lg-3">
                     <div class="top-option">
-                        <a href="./login.html" class="primary-btn btn-normal appoinment-btn">Log in</a>
+                        <button id="login-btn" class="primary-btn btn-normal appoinment-btn">Log in</button>
+                        <button id="logout-btn" style="display:none;" class="primary-btn btn-normal appoinment-btn">Log out</button>
                     </div>
                 </div>
             </div>
@@ -132,6 +132,7 @@
 
 
     <main id="spapp" role="main">
+        <section id="view_1" data-load="home.html" ></section>
         <section id="view_2"></section>
         <section id="view_3"></section>
         <section id="view_4"></section>
@@ -144,7 +145,7 @@
         <section id="view_11"></section>
         <section id="view_12"></section>
         <section id="error_404"><h1>Page not found</h1></section>
-        <section id="view_1" data-load="home.html" ></section>
+        
     </main>
 
 
@@ -309,6 +310,8 @@
     <script src="js/jquery.barfiller.js"></script>
     <script src="js/jquery.slicknav.js"></script>
     <script src="js/owl.carousel.min.js"></script>
+    <script src="utils/constants.js"></script>
+    <script src="services/auth-service.js"></script>
     <script src="js/main.js"></script>
     <script src="assets/js/jquery.spapp.js"></script>
     <script src="assets/js/custom.js"></script>
@@ -329,6 +332,26 @@
 
         }
     })</script> 
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Check if user is admin
+        const token = localStorage.getItem('user_token');
+        if (!token) return;
+        function parseJwt (token) {
+            try {
+                return JSON.parse(atob(token.split('.')[1]));
+            } catch (e) {
+                return null;
+            }
+        }
+        const payload = parseJwt(token);
+        if (payload && payload.user && payload.user.role === 'admin') {
+            var link = document.getElementById('admin-dashboard-link');
+            if (link) link.style.display = '';
+        }
+    });
+    </script>
 
 </body>
 

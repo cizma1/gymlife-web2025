@@ -5,7 +5,7 @@ $(document).ready(function() {
 
   // define routes
   app.route({
-    view: 'view_1',
+    view: 'view_1', load: 'home.html',
   });
   app.route({view: 'view_2', load: 'about.html' });
   app.route({view: 'view_3', load: 'classes.html' });

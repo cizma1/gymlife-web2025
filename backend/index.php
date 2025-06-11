@@ -52,7 +52,8 @@ Flight::route('/*', function () {
         strpos(Flight::request()->url, '/auth/login') === 0 ||
         strpos(Flight::request()->url, '/auth/register') === 0 ||
         strpos(Flight::request()->url, '/users/register') === 0 ||
-        strpos(Flight::request()->url, '/public/v1/docs') === 0
+        strpos(Flight::request()->url, '/public/v1/docs') === 0 ||
+        strpos(Flight::request()->url, '/login') === 0
     ) {
         return true;
     } else {

@@ -2,7 +2,7 @@
 
 class Config {
     public static function DB_NAME() {
-        return Config::get_env("DB_NAME", "gymsys");
+        return Config::get_env("DB_NAME", "gymsystem");
     }
 
     public static function DB_PORT() {
@@ -14,7 +14,7 @@ class Config {
     }
 
     public static function DB_PASSWORD() {
-        return Config::get_env("DB_PASSWORD", 'root');
+        return Config::get_env("DB_PASSWORD", '06062001Adi');
     }
 
     public static function DB_HOST() {
@@ -49,7 +49,7 @@ class Database {
                    ]
                );
            } catch (PDOException $e) {
-               throw new Exceptation("Connection failed: " . $e->getMessage());
+               throw new Exception("Connection failed: " . $e->getMessage());
            }
        }
        return self::$connection;

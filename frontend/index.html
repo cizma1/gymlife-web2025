@@ -14,7 +14,6 @@
     <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
 
     <!-- Css Styles -->
-
     <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
     <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
     <link rel="stylesheet" href="css/flaticon.css" type="text/css">
@@ -23,7 +22,10 @@
     <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
     <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
     <link rel="stylesheet" href="css/style.css" type="text/css">
-    
+
+    <!-- jQuery and SPA Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/jquery.spapp.js"></script>
 
     <style>
         main#spapp > section { display: none; } 
@@ -132,7 +134,7 @@
 
 
     <main id="spapp" role="main">
-        <section id="view_1" data-load="home.html" ></section>
+        <section id="view_1" data-load="home.html"></section>
         <section id="view_2"></section>
         <section id="view_3"></section>
         <section id="view_4"></section>
@@ -145,50 +147,7 @@
         <section id="view_11"></section>
         <section id="view_12"></section>
         <section id="error_404"><h1>Page not found</h1></section>
-        
     </main>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <!-- Get in Tuch Section Begin Home-->
      
@@ -315,23 +274,30 @@
     <script src="js/main.js"></script>
     <script src="assets/js/jquery.spapp.js"></script>
     <script src="assets/js/custom.js"></script>
-  <script> $(document).ready(function() {
-        if(window.location.href == "http://localhost/bolji/frontend/index.html#view_10"){
-          let element =  document.getElementsByClassName("header-section");
-          for (let i = 0; i < element.length; i++){
-            element[i].style.display = "none";
-          }
-         
 
-        } else {
-            let element =  document.getElementsByClassName("header-section");
-          for (let i = 0; i < element.length; i++){
-            element[i].style.display = "block";
-          }
+    <script>
+        $(document).ready(function() {
+            var app = $.spapp({
+                defaultView: "view_1",
+                templateDir: "./tpl/",
+                pageNotFound: "error_404"
+            });
+            app.run();
 
-
-        }
-    })</script> 
+            // Header visibility logic
+            if(window.location.href == "http://localhost/bolji/frontend/index.html#view_10"){
+                let element = document.getElementsByClassName("header-section");
+                for (let i = 0; i < element.length; i++){
+                    element[i].style.display = "none";
+                }
+            } else {
+                let element = document.getElementsByClassName("header-section");
+                for (let i = 0; i < element.length; i++){
+                    element[i].style.display = "block";
+                }
+            }
+        });
+    </script>
 
     <script>
     document.addEventListener("DOMContentLoaded", function() {
